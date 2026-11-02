@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#080808">
-<link rel="stylesheet" href="assets/css/style.css?v=58">
+<link rel="stylesheet" href="assets/css/style.css?v=59">
 <link rel="stylesheet" href="assets/css/pages.css?v=12">
 <link rel="stylesheet" href="assets/css/motion.css?v=5">
 <link rel="stylesheet" href="assets/css/mobile.css?v=2">
@@ -40,12 +40,14 @@
 <!-- preloader & transition -->
 <div class="loader" aria-hidden="true">
   <div class="loader__center">
-    <svg class="loader__logo" viewBox="0 0 120 90" fill="#080808" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path class="logo-p" fill-rule="evenodd" d="M22 8 H58 C68 8 74 15 74 27 C74 39 68 46 58 46 H38 L30 82 H12 L22 8 Z M38 22 L34 34 H54 C57 34 59 32 59 28 C59 24 57 22 54 22 H38 Z" />
-      <path class="logo-7" d="M78 8 H114 L111 20 L96 82 H78 L93 20 H75 L78 8 Z" />
-    </svg>
+    <div class="loader__mark">
+      <span class="loader__pip" aria-hidden="true"></span>
+      <svg class="loader__logo" viewBox="0 0 120 90" fill="#080808" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="logo-p" fill-rule="evenodd" d="M22 8 H58 C68 8 74 15 74 27 C74 39 68 46 58 46 H38 L30 82 H12 L22 8 Z M38 22 L34 34 H54 C57 34 59 32 59 28 C59 24 57 22 54 22 H38 Z" />
+        <path class="logo-7" d="M78 8 H114 L111 20 L96 82 H78 L93 20 H75 L78 8 Z" />
+      </svg>
+    </div>
   </div>
-  <div class="loader__kicker mono">LOAD PRANAV</div>
 </div>
 
 <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
@@ -375,7 +377,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=39" defer></script>
+<script src="assets/js/main.js?v=40" defer></script>
 <script src="assets/js/motion.js?v=4" defer></script>
 <script src="assets/js/mobile.js?v=3" defer></script>
 </body>

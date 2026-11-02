@@ -247,88 +247,133 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1;
+  position: relative;
   width: 100%;
+  height: 100%;
 }
 
+.loader__mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(92px, 15vw, 140px);
+  height: clamp(68px, 11vw, 105px);
+}
+
+/* 1 · Initial Athletic Dash (Screenshot 1: single slanted center stroke) */
+.loader__pip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 18px;
+  background: #080808;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) skewX(-14deg);
+  animation: pipMorph 0.38s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes pipMorph {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewX(-14deg) scale(1);
+  }
+  36% {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewX(-14deg) scale(1.15);
+  }
+  48% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) skewX(-14deg) scale(2.6, 0.35);
+  }
+  56%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) skewX(-14deg) scale(0);
+  }
+}
+
+/* 2 · Full P7 Athletic Monogram (Screenshot 2: full bold glyphs) */
 .loader__logo {
-  width: clamp(84px, 14vw, 130px);
+  width: 100%;
   height: auto;
   overflow: visible;
-  animation: logoPulse 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  z-index: 1;
+  animation: logoErupt 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes logoErupt {
+  0%, 42% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  75% {
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .loader__logo .logo-p {
-  transform-origin: 40px 45px;
-  animation: strokeP 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-origin: 38px 45px;
+  animation: logoPSnap 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes logoPSnap {
+  0%, 40% {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
 }
 
 .loader__logo .logo-7 {
-  transform-origin: 95px 45px;
-  animation: stroke7 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.08s both;
+  transform-origin: 94px 45px;
+  animation: logo7Snap 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes strokeP {
-  0% {
+@keyframes logo7Snap {
+  0%, 42% {
     opacity: 0;
-    transform: scale(0.6) translateY(8px);
+    transform: translateY(-12px) scale(0.85);
   }
-  60% {
+  54% {
     opacity: 1;
-    transform: scale(1.08) translateY(-2px);
+    transform: translateY(2px) scale(1.06);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0) scale(1);
   }
-}
-
-@keyframes stroke7 {
-  0% {
-    opacity: 0;
-    transform: scale(0.6) translateY(-8px);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.08) translateY(2px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes logoPulse {
-  0% { transform: scale(0.92); }
-  60% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-.loader__kicker {
-  position: absolute;
-  bottom: calc(var(--pad) + 1.2rem);
-  left: 0; right: 0;
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.28em;
-  color: #080808;
-  text-transform: uppercase;
-  animation: kickerFade 0.35s ease-out both;
-  user-select: none;
-}
-
-@keyframes kickerFade {
-  0% { opacity: 0; transform: translateY(4px); }
-  100% { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .loader { transition: opacity 0.15s ease !important; }
   .is-loaded .loader { opacity: 0 !important; transform: none !important; }
+  .loader__pip { display: none !important; }
+  .loader__logo,
   .loader__logo .logo-p,
-  .loader__logo .logo-7,
-  .loader__logo { animation: none !important; }
+  .loader__logo .logo-7 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ---------------- nav ---------------- */
