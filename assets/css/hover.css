@@ -23,26 +23,37 @@
   .link-u:hover::after { background: var(--lime, #d2ff00); }
   .ct-card--lime .link-u:hover::after { background: currentColor; }
 
-  /* 2 · .social — lime left rule + row wash + slide. The left rule
-         is a scaleY bar (zero layout shift, no border reflow).   */
-  .social { position: relative; }
-  .social::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 1px;
-    background: var(--lime, #d2ff00);
-    opacity: 0;
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.35s var(--ho-ease), opacity 0.35s;
-    pointer-events: none;
+  /* 2 · .social & rows — Lando-style electric lime flood on hover */
+  .social, .nw-row, .wk-row, .pg-ledger__row, .journey__rail li {
+    position: relative;
+    transition: background 0.18s var(--ho-ease), color 0.18s var(--ho-ease), transform 0.22s var(--ho-ease);
   }
-  .social__name { transition: transform 0.35s var(--ho-ease); }
-  .social:hover { background: rgba(210, 255, 0, 0.05); }
-  .social:hover::before { opacity: 1; transform: scaleY(1); }
-  .social:hover .social__go  { transform: translateX(6px) rotate(45deg); } /* keeps style.css rotate */
-  .social:hover .social__name { transform: translateX(4px); }
+  .social:hover,
+  .nw-row:hover,
+  .wk-row:hover,
+  .pg-ledger__row:hover,
+  .journey__rail li:hover,
+  .ck-table tbody tr:hover,
+  .ot-makeup__stats > div:hover {
+    background: var(--lime, #d2ff00) !important;
+    color: #080808 !important;
+    transform: scale(1.008) translateY(-2px);
+    z-index: 5;
+  }
+  .social:hover *,
+  .nw-row:hover *,
+  .wk-row:hover *,
+  .pg-ledger__row:hover *,
+  .journey__rail li:hover *,
+  .ck-table tbody tr:hover *,
+  .ot-makeup__stats > div:hover * {
+    color: #080808 !important;
+    border-color: rgba(8, 8, 8, 0.28) !important;
+  }
+  .social:hover .social__go,
+  .nw-row:hover .nw-row__arrow {
+    transform: translateX(6px) rotate(45deg);
+  }
 
   /* 3 · .journey__rail — lime rail + 4px lift. .is-now stays lime. */
   .journey__rail li {
@@ -69,10 +80,46 @@
   }
   .stat:hover > .mono:first-child::after { transform: scaleX(1); }
 
-  /* 5 · .btn-stargaze — lift one more px than style.css (-3px);
-         bg stays cream.hover (lime→lime makes no sense, original
-         bg is already lime and cream stays readable).            */
+  /* 5 · .btn-stargaze & .btn-dial — dial animation on hover */
   .btn-stargaze:hover { transform: translateY(-3px); }
+  .btn-dial {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    position: relative;
+  }
+  .dial-meter-svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(-90deg);
+    flex-shrink: 0;
+  }
+  .dial-track {
+    stroke: currentColor;
+    opacity: 0.25;
+  }
+  .dial-progress {
+    stroke: var(--lime, #d2ff00);
+    stroke-dasharray: 63;
+    stroke-dashoffset: 63;
+    transition: stroke-dashoffset 0.42s var(--ho-ease);
+  }
+  .dial-needle {
+    stroke: var(--lime, #d2ff00);
+    transform-origin: 12px 12px;
+    transform: rotate(0deg);
+    transition: transform 0.45s var(--ho-ease);
+  }
+  .btn-dial:hover .dial-progress,
+  .btn-stargaze:hover .dial-progress,
+  .pg-btn:hover .dial-progress {
+    stroke-dashoffset: 0;
+  }
+  .btn-dial:hover .dial-needle,
+  .btn-stargaze:hover .dial-needle,
+  .pg-btn:hover .dial-needle {
+    transform: rotate(270deg);
+  }
 
   /* 9 · cricketer record cards — lift + rail turns lime.           */
   .ot-card, .ot-gear, .ot-hundred, .ot-haul, .ot-record, .ot-season, .ot-award {

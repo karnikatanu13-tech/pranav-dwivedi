@@ -12,38 +12,81 @@
   const fastLoad = new URLSearchParams(location.search).has("fast");  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, n) => a + (b - a) * n;
 
-  /* ---------------- preloader ---------------- */
+  /* ---------------- preloader & seamless page transitions (Lando-style) ---------------- */
   const loader = doc.querySelector(".loader");
-  const loaderCount = doc.querySelector(".loader__count span");
-  const loaderBar = doc.querySelector(".loader__bar i");
-  const start = performance.now();
-  const DURATION = fastLoad ? 0 : reduced ? 200 : 1050;
-
-  function tickLoader(now) {
-    const p = clamp((now - start) / DURATION, 0, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    if (loaderCount) loaderCount.textContent = String(Math.round(eased * 100)).padStart(2, "0");
-    if (loaderBar) loaderBar.style.transform = `scaleX(${eased})`;
-    if (p < 1) requestAnimationFrame(tickLoader);
-    else finishLoad();
-  }
+  const DURATION = fastLoad ? 0 : reduced ? 80 : 380;
 
   function finishLoad() {
     body.classList.add("is-loaded");
     html.classList.add("is-loaded");
-    if (loader) setTimeout(() => loader.setAttribute("aria-hidden", "true"), 1100);
+    if (loader) {
+      loader.classList.remove("is-exiting");
+      setTimeout(() => loader.setAttribute("aria-hidden", "true"), 450);
+    }
     window.dispatchEvent(new Event("ln:loaded"));
   }
 
-  if (loader) requestAnimationFrame(tickLoader);
-  else finishLoad();
-  if (fastLoad && loader) loader.remove();
+  if (loader) {
+    setTimeout(finishLoad, DURATION);
+  } else {
+    finishLoad();
+  }
 
   // safety: never leave the page hidden behind the mask
-  setTimeout(() => {
-    body.classList.add("is-loaded");
-    html.classList.add("is-loaded");
-  }, DURATION + 1400);
+  setTimeout(finishLoad, DURATION + 800);
+
+  // Seamless Page Transitions for internal links
+  if (!reduced) {
+    doc.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+
+      const href = link.getAttribute("href");
+      if (!href) return;
+
+      // Skip external, anchors, mailto, tel, target="_blank", or modifier clicks
+      if (
+        link.target === "_blank" ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        href.startsWith("javascript:") ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
+      ) return;
+
+      // Check if it's an internal html link
+      const isInternal = href.endsWith(".html") || (!href.includes("://") && !href.startsWith("//"));
+      if (!isInternal) return;
+
+      try {
+        const targetUrl = new URL(href, location.href);
+        if (targetUrl.origin !== location.origin) return;
+        if (targetUrl.pathname === location.pathname && targetUrl.hash) return; // anchor on current page
+      } catch (err) {
+        return;
+      }
+
+      e.preventDefault();
+
+      if (loader) {
+        loader.removeAttribute("aria-hidden");
+        loader.classList.add("is-exiting");
+        body.classList.remove("is-loaded");
+        html.classList.remove("is-loaded");
+
+        setTimeout(() => {
+          location.href = href;
+        }, 220);
+      } else {
+        location.href = href;
+      }
+    });
+
+    // Handle bfcache restore
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) finishLoad();
+    });
+  }
 
   /* ---------------- nav ---------------- */
   const nav = doc.querySelector(".nav");
@@ -772,4 +815,100 @@
   window.addEventListener("resize", queue);
   window.addEventListener("load", queue);
   update();
+})();
+
+/* ---------------- universal athletic tape reveal engine (Lando Norris style) ---------------- */
+(function () {
+  const doc = document;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduced) return;
+
+  function initTapeReveals() {
+    // Select all primary editorial typography targets across the site
+    const selector = [
+      "h1",
+      "h2",
+      "h3",
+      ".pg-title",
+      ".pg-lede",
+      ".hero__quote",
+      ".panel__big",
+      ".season__copy",
+      ".explore__lede",
+      ".closer__big",
+      ".panel--quote blockquote",
+      ".ck-callout h2",
+      ".ot-intro__h2",
+      ".stat > .mono",
+      ".stat__n",
+      "[data-reveal]"
+    ].join(", ");
+
+    const targets = doc.querySelectorAll(selector);
+
+    targets.forEach((el) => {
+      if (el.dataset.tapeReady) return;
+      // Exclude navigation menu, ticker tape, preloader, hero portrait canvas, and figures
+      if (el.closest(".menu, .ticker, .loader, .hero__portrait, figure")) return;
+
+      // If it's a layout container containing complex child blocks, do not wrap its HTML
+      const hasBlockChildren = el.querySelector("div, section, article, table, ul, ol, figure, form, nav");
+      if (hasBlockChildren) {
+        return;
+      }
+
+      el.dataset.tapeReady = "true";
+
+      // If hero__title, lines are handled cleanly by .mask
+      if (el.classList.contains("hero__title")) {
+        el.querySelectorAll(".mask").forEach((m, idx) => {
+          m.classList.add("tape-line");
+          m.style.setProperty("--tape-i", idx);
+        });
+        return;
+      }
+
+      // Check if element has multiple lines via <br>
+      const rawHTML = el.innerHTML;
+      if (rawHTML.includes("<br") && !el.querySelector(".tape-line")) {
+        const parts = rawHTML.split(/<br\s*\/?>/i);
+        el.innerHTML = parts.map((part, idx) => {
+          const trimmed = part.trim();
+          if (!trimmed) return "";
+          return `<span class="tape-line" style="--tape-i:${idx}"><span class="tape-text">${trimmed}</span></span>`;
+        }).filter(Boolean).join("<br>");
+        el.classList.add("tape-wrap");
+      } else if (!el.querySelector(".tape-line") && !el.querySelector(".tape-text")) {
+        el.innerHTML = `<span class="tape-line" style="--tape-i:0"><span class="tape-text">${rawHTML}</span></span>`;
+        el.classList.add("tape-wrap");
+      }
+    });
+
+    // IntersectionObserver for all tape lines and wraps
+    const tapeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          entry.target.querySelectorAll(".tape-line").forEach((line) => {
+            line.classList.add("is-in");
+          });
+          tapeObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: "0px 0px -30px 0px"
+    });
+
+    doc.querySelectorAll(".tape-line, .tape-wrap, .hero__title .mask, [data-reveal]").forEach((target) => {
+      tapeObserver.observe(target);
+    });
+  }
+
+  if (doc.readyState === "loading") {
+    doc.addEventListener("DOMContentLoaded", initTapeReveals);
+  } else {
+    initTapeReveals();
+  }
 })();

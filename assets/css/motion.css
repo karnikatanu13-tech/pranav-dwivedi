@@ -653,3 +653,289 @@ html.has-cinema [data-motion] .pg-stack__row.is-touch {
   html.has-cinema [data-motion]::before { animation: none !important; transform: scaleX(1) !important; }
   html.has-cinema [data-motion="band"]::after { display: none !important; }
 }
+
+/* ============================================================
+   HIGHLIGHTER TEXT REVEALS & AMBIENT LOOP ANIMATIONS
+   ============================================================ */
+
+/* 1 · Highlighter sweep on text reveal */
+.highlight-reveal {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(120deg, var(--lime, #d2ff00) 0%, var(--lime, #d2ff00) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 88%;
+  color: inherit;
+  transition: background-size 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.highlight-reveal.is-in {
+  background-size: 100% 100%;
+  color: #080808 !important;
+}
+
+/* 2 · Block heading highlighter mask */
+.m-highlighter-heading {
+  position: relative;
+  display: inline-block;
+}
+.m-highlighter-heading::after {
+  content: "";
+  position: absolute;
+  inset: -2px -6px;
+  background: var(--lime, #d2ff00);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 2;
+}
+.m-highlighter-heading.is-in::after {
+  animation: highlighterSweep 0.68s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes highlighterSweep {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  50%  { transform: scaleX(1); transform-origin: left; }
+  51%  { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ============================================================
+   ATHLETIC TAPE REVEAL LAYER (Lando Norris / McLaren Athletic Editorial)
+   Physical electric lime tape strips sweep across typography on entry
+   and peel away, unveiling razor-sharp typography underneath.
+   ============================================================ */
+
+.tape-wrap {
+  display: block;
+  overflow: visible;
+  position: relative;
+  max-width: 100%;
+}
+span.tape-wrap {
+  display: inline-block;
+}
+
+.tape-line {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  overflow: visible;
+  line-height: inherit;
+  white-space: normal;
+}
+
+/* The physical lime athletic tape strip */
+.tape-line::after,
+.hero__title .mask::after {
+  content: "";
+  position: absolute;
+  top: -0.06em;
+  bottom: -0.06em;
+  left: -0.15em;
+  right: -0.15em;
+  background: var(--lime, #d2ff00);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: 1px;
+  box-shadow: 0 0 16px rgba(210, 255, 0, 0.45);
+}
+
+/* The text under the tape */
+.tape-text {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(3px);
+  will-change: opacity, transform;
+}
+
+/* Scroll-triggered reveal */
+.tape-line.is-in::after,
+.tape-wrap.is-in .tape-line::after {
+  animation: tapeSweep 0.54s cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation-delay: calc(var(--tape-i, 0) * 0.1s);
+}
+
+.tape-line.is-in .tape-text,
+.tape-wrap.is-in .tape-text {
+  animation: tapeTextSnap 0.54s steps(1) both;
+  animation-delay: calc(var(--tape-i, 0) * 0.1s);
+}
+
+.tape-line.is-in [data-reveal],
+.tape-wrap.is-in [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Hero & Page Header entrance on .is-loaded */
+.hero__title .mask {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.is-loaded .hero__title .mask::after {
+  animation: tapeSweep 0.58s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+.is-loaded .hero__title .mask:first-child::after {
+  animation-delay: 0.22s;
+}
+.is-loaded .hero__title .mask--right::after {
+  animation-delay: 0.36s;
+}
+
+.is-loaded .hero__title .mask__i {
+  animation: heroTapeTextSnap 0.58s steps(1) both !important;
+}
+.is-loaded .hero__title .mask:first-child .mask__i {
+  animation-delay: 0.22s;
+}
+.is-loaded .hero__title .mask--right .mask__i {
+  animation-delay: 0.36s;
+}
+
+.is-loaded .pg-title .tape-line::after,
+.is-loaded .ot-hero__title .tape-line::after {
+  animation: tapeSweep 0.58s cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation-delay: calc(0.2s + var(--tape-i, 0) * 0.12s);
+}
+.is-loaded .pg-title .tape-text,
+.is-loaded .ot-hero__title .tape-text {
+  animation: tapeTextSnap 0.58s steps(1) both;
+  animation-delay: calc(0.2s + var(--tape-i, 0) * 0.12s);
+}
+
+@keyframes tapeSweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  44% {
+    transform: scaleX(1.02);
+    transform-origin: left center;
+  }
+  48% {
+    transform: scaleX(1.02);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+@keyframes tapeTextSnap {
+  0%, 43% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  44%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTapeTextSnap {
+  0%, 43% {
+    opacity: 0;
+  }
+  44%, 100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-line::after,
+  .hero__title .mask::after {
+    display: none !important;
+  }
+  .tape-text {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* 3 · Ambient Loop Animations for static elements */
+
+/* Live pulse dot with radar ripple */
+.live-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--lime, #d2ff00);
+}
+.live-pulse__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  background: var(--lime, #d2ff00);
+  border-radius: 50%;
+}
+.live-pulse__dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--lime, #d2ff00);
+  animation: radarRipple 2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+@keyframes radarRipple {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  60%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Ambient breathing for badges */
+.ot-intro__badge,
+.hero-tag {
+  animation: ambientBadgeBreath 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes ambientBadgeBreath {
+  0%   { box-shadow: 0 0 0 1px rgba(242, 240, 233, 0.12); }
+  50%  { box-shadow: 0 0 16px rgba(210, 255, 0, 0.18), 0 0 0 1px rgba(210, 255, 0, 0.35); }
+  100% { box-shadow: 0 0 0 1px rgba(242, 240, 233, 0.12); }
+}
+
+/* Kinetic rotating asterisk / crosshair */
+.sg-brand__mark,
+.partners__track i {
+  display: inline-block;
+  animation: ambientSpin 18s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes ambientSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Micro corner ticks loop on cards */
+.ot-card, .pg-fact, .stat {
+  position: relative;
+}
+.ot-card::after, .pg-fact::after {
+  content: "";
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 4px; height: 4px;
+  background: var(--lime, #d2ff00);
+  opacity: 0.25;
+  border-radius: 50%;
+  animation: tickBlink 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes tickBlink {
+  0%   { opacity: 0.15; transform: scale(0.8); }
+  50%  { opacity: 0.85; transform: scale(1.3); }
+  100% { opacity: 0.15; transform: scale(0.8); }
+}

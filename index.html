@@ -25,12 +25,12 @@
 <link rel="preload" href="assets/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#080808">
-<link rel="stylesheet" href="assets/css/style.css?v=57">
+<link rel="stylesheet" href="assets/css/style.css?v=58">
 <link rel="stylesheet" href="assets/css/pages.css?v=12">
-<link rel="stylesheet" href="assets/css/motion.css?v=4">
+<link rel="stylesheet" href="assets/css/motion.css?v=5">
 <link rel="stylesheet" href="assets/css/mobile.css?v=2">
 <link rel="stylesheet" href="assets/css/pins.css?v=1">
-<link rel="stylesheet" href="assets/css/hover.css?v=1">
+<link rel="stylesheet" href="assets/css/hover.css?v=2">
 <noscript><style>.mask__i{transform:none!important}[data-reveal]{opacity:1;transform:none}.loader{display:none}</style></noscript>
 </head>
 <body>
@@ -39,14 +39,15 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
-<!-- preloader -->
+<!-- preloader & transition -->
 <div class="loader" aria-hidden="true">
-  <div class="loader__row">
-    <span class="mono">PD / 07</span>
-    <span class="mono">Loading the field</span>
+  <div class="loader__center">
+    <svg class="loader__logo" viewBox="0 0 120 90" fill="#080808" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="logo-p" fill-rule="evenodd" d="M22 8 H58 C68 8 74 15 74 27 C74 39 68 46 58 46 H38 L30 82 H12 L22 8 Z M38 22 L34 34 H54 C57 34 59 32 59 28 C59 24 57 22 54 22 H38 Z" />
+      <path class="logo-7" d="M78 8 H114 L111 20 L96 82 H78 L93 20 H75 L78 8 Z" />
+    </svg>
   </div>
-  <div class="loader__count"><span>00</span></div>
-  <div class="loader__bar"><i></i></div>
+  <div class="loader__kicker mono">LOAD PRANAV</div>
 </div>
 
 <!-- cursor -->
@@ -352,7 +353,15 @@
         <div class="closer__inner">
           <h2 class="closer__big" data-reveal>Build for the<br>real world.<br><em>Play like<br>it matters.</em></h2>
           <div class="closer__cta">
-            <a class="btn-stargaze" href="contact.html" data-magnetic><span>Start a conversation</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13" stroke="currentColor" stroke-width="1.8"/></svg></a>
+            <a class="btn-stargaze btn-dial" href="contact.html" data-magnetic>
+              <svg class="dial-meter-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="dial-track" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle class="dial-progress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <line class="dial-needle" x1="12" y1="12" x2="12" y2="4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Start a conversation</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13" stroke="currentColor" stroke-width="1.8"/></svg>
+            </a>
             <a class="link-u" href="cricketer.html">See the cricket record ↗</a>
           </div>
         </div>
@@ -380,7 +389,7 @@
 
 </footer>
 
-<script src="assets/js/main.js?v=38" defer></script>
+<script src="assets/js/main.js?v=39" defer></script>
 <script src="assets/js/motion.js?v=4" defer></script>
 <script src="assets/js/mobile.js?v=3" defer></script>
 </body>
