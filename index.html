@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#080808">
-<link rel="stylesheet" href="assets/css/style.css?v=55">
+<link rel="stylesheet" href="assets/css/style.css?v=56">
 <link rel="stylesheet" href="assets/css/pages.css?v=12">
 <link rel="stylesheet" href="assets/css/motion.css?v=4">
 <link rel="stylesheet" href="assets/css/mobile.css?v=2">
@@ -71,7 +71,7 @@
   <div class="menu__inner">
     <div class="menu__links">
       <a href="index.html" data-close aria-current="page"><span>Home</span></a>
-      <a href="index.html#offtrack" data-close><span>Photos</span></a>
+      <a href="index.html#explore" data-close><span>Explore</span></a>
       <a href="about.html" data-close><span>About</span></a>
       <a href="work.html" data-close><span>Work</span></a>
       <a href="stargaze.html" data-close><span>Stargaze</span></a>
@@ -317,49 +317,51 @@
     </div>
   </section>
 
-  <!-- GRID / hover gallery -->
-  <section class="gallery" id="offtrack">
+  <!-- INDEX / explore -->
+  <section class="explore" id="explore">
     <div class="wrap">
-      <h2 class="gallery__title"><span data-reveal>Blackout by</span> <em data-reveal>Pranav</em></h2>
-
-      <div class="grid">
-        <a class="tile tile--tall" href="cricketer.html">
-          <img src="assets/img/portrait.webp" alt="ASCII portrait, close crop" loading="lazy" style="--pos:50% 18%; --sc:1.5" decoding="async">
-          <div class="tile__ui"><span class="mono">01 / Focus</span><span class="tile__arrow">↗</span></div>
-        </a>
-        <a class="tile" href="cricketer.html">
-          <img src="assets/img/helmet.webp" alt="ASCII helmet, close crop" loading="lazy" style="--pos:50% 34%; --sc:1.35" decoding="async">
-          <div class="tile__ui"><span class="mono">02 / Helmet on</span><span class="tile__arrow">↗</span></div>
-        </a>
-        <a class="tile" href="cricketer.html">
-          <img src="assets/img/portrait.webp" alt="ASCII portrait, torso crop" loading="lazy" style="--pos:50% 80%; --sc:1.25" decoding="async">
-          <div class="tile__ui"><span class="mono">03 / Match fit</span><span class="tile__arrow">↗</span></div>
-        </a>
-        <a class="tile" href="cricketer.html">
-          <img src="assets/img/ascii-art-4.png" alt="ASCII art of batsman at crease" loading="lazy" style="--pos:50% 64%; --sc:1.15" decoding="async">
-          <div class="tile__ui"><span class="mono">04 / Stance</span><span class="tile__arrow">↗</span></div>
-        </a>
-        <a class="tile" href="cricketer.html">
-          <img src="assets/img/helmet.webp" alt="ASCII helmet, tight crop" loading="lazy" style="--pos:50% 22%; --sc:1.55" decoding="async">
-          <div class="tile__ui"><span class="mono">05 / Championship</span><span class="tile__arrow">↗</span></div>
-        </a>
-        <a class="tile tile--wide" href="cricketer.html">
-          <img src="assets/img/portrait.webp" alt="ASCII portrait, wide crop" loading="lazy" style="--pos:50% 42%; --sc:1.15" decoding="async">
-          <div class="tile__ui"><span class="mono">06 / Walk out</span><span class="tile__arrow">↗</span></div>
-        </a>
+      <div class="explore__head">
+        <span class="mono ot-eyebrow">Index / 05</span>
+        <h2 class="explore__title"><span data-reveal>Pick a</span> <em data-reveal>thread.</em></h2>
+        <p class="explore__lede" data-reveal>Five ways further in — the record, the work, the people, and a direct line.</p>
       </div>
 
-      <div class="gallery__action" data-reveal>
-        <a class="btn-stargaze" href="stargaze.html" data-magnetic>
-          <span>Enter Stargaze</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13" stroke="currentColor" stroke-width="1.8"/></svg>
+      <div class="socials__list explore__list">
+        <a class="social" href="about.html">
+          <span class="mono">01</span>
+          <span class="social__name">About</span>
+          <span class="mono social__handle">The short version — engineer, cricketer, Rewa.</span>
+          <span class="social__go">↗</span>
+        </a>
+        <a class="social" href="work.html">
+          <span class="mono">02</span>
+          <span class="social__name">Work</span>
+          <span class="mono social__handle">Systems, interfaces, things built in public.</span>
+          <span class="social__go">↗</span>
+        </a>
+        <a class="social" href="cricketer.html">
+          <span class="mono">03</span>
+          <span class="social__name">Cricket</span>
+          <span class="mono social__handle">Six seasons, 3,289 runs, three titles.</span>
+          <span class="social__go">↗</span>
+        </a>
+        <a class="social" href="network.html">
+          <span class="mono">04</span>
+          <span class="social__name">Network</span>
+          <span class="mono social__handle">The people and clubs around the work.</span>
+          <span class="social__go">↗</span>
+        </a>
+        <a class="social" href="contact.html">
+          <span class="mono">05</span>
+          <span class="social__name">Contact</span>
+          <span class="mono social__handle">Direct line — no forms, no funnel.</span>
+          <span class="social__go">↗</span>
         </a>
       </div>
     </div>
   </section>
 
-
-      <!-- CLOSER -->
+  <!-- CLOSER -->
       <section class="closer">
         <div class="closer__inner">
           <h2 class="closer__big" data-reveal>Build for the<br>real world.<br><em>Play like<br>it matters.</em></h2>
