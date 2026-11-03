@@ -901,13 +901,29 @@
         }
       });
     }, {
-      threshold: 0.1,
-      rootMargin: "0px 0px -30px 0px"
+      threshold: 0.04,
+      rootMargin: "0px 0px -10px 0px"
     });
 
     doc.querySelectorAll(".tape-line, .tape-wrap, .hero__title .mask, [data-reveal]").forEach((target) => {
       tapeObserver.observe(target);
     });
+
+    // Mobile & fast scroll safety: guarantee any visible element triggers
+    function checkTapeInView() {
+      const vh = window.innerHeight || 1;
+      doc.querySelectorAll(".tape-wrap:not(.is-in), .tape-line:not(.is-in)").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.95 && r.bottom > 0) {
+          el.classList.add("is-in");
+          el.querySelectorAll(".tape-line").forEach((line) => line.classList.add("is-in"));
+        }
+      });
+    }
+    window.addEventListener("scroll", checkTapeInView, { passive: true });
+    window.addEventListener("resize", checkTapeInView);
+    requestAnimationFrame(checkTapeInView);
+    setTimeout(checkTapeInView, 120);
   }
 
   if (doc.readyState === "loading") {

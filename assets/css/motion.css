@@ -849,7 +849,7 @@ span.tape-wrap {
   }
 }
 
-@media (prefers-reduced-motion: reduce), (max-width: 860px) {
+@media (prefers-reduced-motion: reduce) {
   .tape-line::after,
   .hero__title .mask::after {
     display: none !important;

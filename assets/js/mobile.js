@@ -24,27 +24,31 @@
     ".hero__portrait", ".race__cta", ".newsletter__field button"
   ].join(",");
 
-  const clear = (el) => {
-    if (el._touchTimer) clearTimeout(el._touchTimer);
-    el._touchTimer = setTimeout(() => {
-      el.classList.remove("is-touch");
-      el._touchTimer = 0;
-    }, 900);
+  let activeEl = null;
+  const clear = () => {
+    if (activeEl) {
+      activeEl.classList.remove("is-touch");
+      activeEl = null;
+    }
   };
 
   doc.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
     const el = event.target.closest(targets);
     if (!el) return;
+    clear();
+    activeEl = el;
     el.classList.add("is-touch");
-    clear(el);
   }, { passive: true });
 
-  // Keep the touch state visible while the finger scrolls across a row.
+  // When scrolling or moving finger, cancel touch state immediately so colors do not invert while scrolling
   doc.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "touch") return;
-    const el = event.target.closest(targets);
-    if (!el) return;
-    if (!el.classList.contains("is-touch")) el.classList.add("is-touch");
-    clear(el);
+    if (event.pointerType !== "mouse" && activeEl) {
+      clear();
+    }
   }, { passive: true });
+
+  doc.addEventListener("pointerup", () => setTimeout(clear, 180), { passive: true });
+  doc.addEventListener("pointercancel", clear, { passive: true });
+  window.addEventListener("scroll", clear, { passive: true });
 })();
