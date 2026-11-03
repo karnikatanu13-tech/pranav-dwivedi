@@ -849,13 +849,22 @@ span.tape-wrap {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (max-width: 860px) {
   .tape-line::after,
   .hero__title .mask::after {
     display: none !important;
   }
   .tape-text {
     opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mask__i {
     transform: none !important;
     animation: none !important;
   }

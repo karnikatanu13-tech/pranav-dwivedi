@@ -1242,6 +1242,60 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
 }
 .explore__list { margin-top: clamp(2rem, 4vw, 3.5rem); }
 
+/* ============================================================
+   VECTOR ICONS (Zero Emojis Standard)
+   Crisp inline SVG vectors replacing all Unicode emojis/symbols.
+   ============================================================ */
+
+.ico-arr,
+.ico-up,
+.ico-dn,
+.ico-rt {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.72em;
+  height: 0.72em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-left: 0.28em;
+  transform: translateY(-0.06em);
+  transition: transform 0.2s var(--ease);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.ico-star {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.7em;
+  height: 0.7em;
+  fill: currentColor;
+  margin: 0 0.35em;
+  transform: translateY(-0.06em);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.ticker .ico-star,
+.partners__track .ico-star,
+.sg-brand__mark .ico-star {
+  color: var(--lime, #d2ff00);
+}
+
+.link-u:hover .ico-arr,
+.pg-arrow-link:hover .ico-arr,
+.nw-row:hover .ico-arr,
+.tile:hover .ico-arr,
+.social:hover .ico-arr {
+  transform: translate(2px, -2px);
+}
+
+.back-top:hover .ico-up {
+  transform: translateY(-3px);
+}
+
 .btn-stargaze {
   display: inline-flex;
   align-items: center;
@@ -1541,7 +1595,7 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   .footer__cols { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .footer__word { font-size: 25vw; }
 
-  /* horizontal → native swipe */
+  /* horizontal -> native swipe */
   .hscroll { height: auto !important; }
   .hscroll__sticky { position: relative; display: block; height: auto; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .hscroll__sticky::-webkit-scrollbar { display: none; }
@@ -1556,14 +1610,32 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   .panel--end { width: 60vw; }
 
   .sec-head .mono:last-child { display: none; }
+
+  /* Compact button ergonomics (Tablet / Mobile) */
+  .btn-stargaze {
+    padding: 0.72rem 1.4rem !important;
+    font-size: 0.74rem !important;
+    letter-spacing: 0.08em !important;
+    gap: 0.55rem !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  .btn-stargaze svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .btn-round {
+    width: 56px !important;
+    height: 56px !important;
+  }
 }
 
 @media (max-width: 540px) {
   .brand { font-size: 1.25rem; }
   .pill { padding: 0.65rem 1rem; font-size: 0.68rem; }
   .burger { width: 44px; height: 44px; }
-  .hero__portrait { width: 138vw; bottom: 8rem; height: 68%; }
-  .hero__title { font-size: 21vw; bottom: 7.4rem; }
+  .hero__portrait { width: 92vw; bottom: 6.5rem; height: 62%; }
+  .hero__title { font-size: 16.5vw; bottom: 5.6rem; }
   .hero__foot { gap: 0.4rem; font-size: 0.56rem; }
   .ticker { margin-top: 1.6rem; }
   .cricketer__title { font-size: 17.5vw; }
@@ -1572,15 +1644,51 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   .cricketer__side > div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
   .ck-record__big { font-size: 26vw; }
   .ck-table tbody tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stats { grid-template-columns: 1fr; }
-  .stat { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
-  .stat:last-child { border-bottom: 0 !important; }
-  .stat__n b { font-size: 4.4rem; }
+  .stats { grid-template-columns: 1fr 1fr !important; }
+  .stat { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; padding: 1rem 0.75rem !important; }
+  .stat:nth-child(2n) { border-right: 0 !important; }
+  .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0 !important; }
+  .stat__n b { font-size: clamp(2.2rem, 10vw, 3.2rem) !important; }
   .social { grid-template-columns: 2.4rem 1fr 2rem; }
   .social__handle { display: none; }
   .footer__cols { grid-template-columns: 1fr 1fr; }
   .footer__base { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .season__foot { flex-wrap: wrap; }
+
+  /* Refined, compact mobile buttons (Zero massive bloated buttons) */
+  .btn-round {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .btn-stargaze {
+    padding: 0.68rem 1.3rem !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.08em !important;
+    gap: 0.5rem !important;
+    width: auto !important;
+    max-width: 100% !important;
+    box-shadow: 0 0 16px rgba(210, 255, 0, 0.18) !important;
+  }
+  .btn-stargaze svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .closer__cta {
+    gap: 12px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .closer__big {
+    font-size: clamp(30px, 9vw, 48px) !important;
+    margin-bottom: 22px !important;
+    line-height: 1.02 !important;
+  }
+  .closer {
+    padding: clamp(52px, 11vw, 84px) 0 !important;
+  }
+  .who__copy .btn-stargaze {
+    margin-top: 20px !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

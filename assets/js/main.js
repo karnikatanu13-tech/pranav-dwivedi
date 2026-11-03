@@ -132,40 +132,40 @@
   /* ---------------- counters ---------------- */
   const counters = doc.querySelectorAll("[data-count]");
 
-  // reduced motion: show final values immediately
-  if (reduced) {
-    counters.forEach((el) => {
-      el.textContent = String(parseFloat(el.dataset.count) || 0);
-    });
-  }
-
-  const countIO = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
+  if (counters.length && "IntersectionObserver" in window) {
+    if (reduced) {
+      counters.forEach((el) => {
         const target = parseFloat(el.dataset.count) || 0;
-        if (reduced) {
-          el.textContent = String(target);
-          countIO.unobserve(el);
-          return;
-        }
-        const dur = 1400;
-        const t0 = performance.now();
-        const step = (now) => {
-          const p = clamp((now - t0) / dur, 0, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (p < 1) requestAnimationFrame(step);
-          else el.textContent = String(target);
-        };
-        requestAnimationFrame(step);
-        countIO.unobserve(el);
+        el.textContent = target.toLocaleString("en-US");
       });
-    },
-    { threshold: 0.6 }
-  );
-  counters.forEach((c) => countIO.observe(c));
+    } else {
+      const countIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseFloat(el.dataset.count) || 0;
+            countIO.unobserve(el);
+
+            const dur = 1300;
+            const t0 = performance.now();
+            const step = (now) => {
+              const p = clamp((now - t0) / dur, 0, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const val = Math.round(target * eased);
+              el.textContent = val.toLocaleString("en-US");
+              if (p < 1) requestAnimationFrame(step);
+              else el.textContent = target.toLocaleString("en-US");
+            };
+            el.textContent = "0";
+            requestAnimationFrame(step);
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      );
+      counters.forEach((c) => countIO.observe(c));
+    }
+  }
   /* ---------------- horizontal archive ---------------- */
   const hs = doc.querySelector("[data-hscroll]");
   const track = doc.querySelector("[data-track]");
@@ -841,7 +841,6 @@
       ".ck-callout h2",
       ".ot-intro__h2",
       ".stat > .mono",
-      ".stat__n",
       "[data-reveal]"
     ].join(", ");
 
@@ -851,6 +850,11 @@
       if (el.dataset.tapeReady) return;
       // Exclude navigation menu, ticker tape, preloader, hero portrait canvas, and figures
       if (el.closest(".menu, .ticker, .loader, .hero__portrait, figure")) return;
+
+      // Never touch counter elements or stat values
+      if (el.matches(".stat__n, [data-count]") || el.querySelector("[data-count]")) {
+        return;
+      }
 
       // If it's a layout container containing complex child blocks, do not wrap its HTML
       const hasBlockChildren = el.querySelector("div, section, article, table, ul, ol, figure, form, nav");

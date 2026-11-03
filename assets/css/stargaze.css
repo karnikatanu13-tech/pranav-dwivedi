@@ -417,8 +417,14 @@ em { font-family: var(--sg-serif); font-style: italic; font-weight: 400; text-tr
   .sg-hero__top span:nth-child(2) { display: none; }
   .sg-hero h1 { font-size: clamp(3.8rem, 18vw, 5.8rem); }
   .sg-hero p { font-size: 1.04rem; }
-  .sg-actions { flex-direction: column; align-items: stretch; }
-  .sg-btn { width: 100%; }
+  .sg-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+  .sg-btn {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 0.68rem 1.15rem !important;
+    font-size: 0.72rem !important;
+    gap: 1rem !important;
+  }
   .sg-textlink { width: max-content; }
   .sg-hero__art { width: min(88vw, 390px); }
   .sg-stamp { width: 78px; font-size: 0.42rem; }

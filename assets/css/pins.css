@@ -1,5 +1,5 @@
 /* ============ PIN ENGINE SCRUB — pinned sections (loads after style.css + stargaze.css) ============ */
-/* engine sets --p (0→1) on [data-pin] and translates [data-pin-track]; sticky comes from CSS only */
+/* engine sets --p (0->1) on [data-pin] and translates [data-pin-track]; sticky comes from CSS only */
 
 /* home — season strip: pin + staggered stat scrub */
 @media (min-width: 901px){

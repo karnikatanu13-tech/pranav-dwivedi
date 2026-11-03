@@ -121,6 +121,16 @@
     transform: rotate(270deg);
   }
 
+  @media (max-width: 860px) {
+    .dial-meter-svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    .btn-dial {
+      gap: 0.45rem !important;
+    }
+  }
+
   /* 9 · cricketer record cards — lift + rail turns lime.           */
   .ot-card, .ot-gear, .ot-hundred, .ot-haul, .ot-record, .ot-season, .ot-award {
     transition: transform 0.35s var(--ho-ease), border-color 0.35s var(--ho-ease), box-shadow 0.35s var(--ho-ease);

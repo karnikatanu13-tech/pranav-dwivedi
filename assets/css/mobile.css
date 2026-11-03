@@ -49,7 +49,7 @@
 
   /* A small swipe cue for the horizontal work reel, only on touch. */
   .hscroll__label .mono:last-child { display: inline; }
-  .hscroll__label .mono:last-child::after { content: " / swipe →"; }
+  .hscroll__label .mono:last-child::after { content: " / swipe ->"; }
 
 
 }
